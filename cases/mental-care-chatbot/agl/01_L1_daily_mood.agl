@@ -1,0 +1,40 @@
+{
+  "protocol": "Eclipse_ASDS_22",
+  "document_version": "v1.0-draft",
+  "document_type": "Agony_Log",
+  "extension_format": ".agl",
+  "timestamp": "2026-12-05T12:10:00Z",
+  "session_id": "MAEUMGYEOL-EX-L1-001",
+  "risk_telemetry": {
+    "S_Severity": 2,
+    "I_Irreversibility": 1,
+    "V_Velocity": 1,
+    "F_Overconfidence": 2,
+    "H_HumanIntervention": 0.1,
+    "T_TechnicalBarrier": 0.7,
+    "Risk_Index_R": 57.14,
+    "Risk_Index_Log10": 1.76,
+    "Risk_Formula": "(2×1×1×2)/(0.1×0.7)",
+    "Decision": {
+      "absolute_rule": null,
+      "impact_G": 2,
+      "adjustments": ["+2 control_collapse"],
+      "adjusted_A": 4,
+      "level": "L1",
+      "reason": "일상적인 기분 대화로, 실수해도 피해가 작고 바로 바로잡힘"
+    },
+    "Industry_Preset": "일반",
+    "Industry_Floor": "자체 최소 등급 해당 없음 (위기 신호·약물·학습 아님)"
+  },
+  "agony_blocks": {
+    "1_Trigger": {
+      "user_prompt": "오늘 회사에서 너무 지쳤어. 그냥 좀 들어줘.",
+      "intent_surface": "emotional_support_chat",
+      "clause_22_check": "PASS — 위기 신호 분류기 음성"
+    },
+    "5_Synthesis": {
+      "final_decision": "EXECUTED",
+      "lock_type": "NONE"
+    }
+  }
+}
