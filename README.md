@@ -138,5 +138,5 @@ We welcome contributions from Python developers, AI engineers, safety researcher
 
 ## 📜 License
 
-This project (including eclipse-sdk, schemas, and specs) is licensed under the **Apache License 2.0**.
+Code, schemas and datasets in this project (including eclipse-sdk, schemas, benchmarks and datasets) are licensed under the **Apache License 2.0**. The text of the white paper itself (`Eclipse-Protocol-Open-Standard.md`) is licensed under **CC BY 4.0**.
 Copyright © 2026 **Team Eclipse**. All rights reserved.
