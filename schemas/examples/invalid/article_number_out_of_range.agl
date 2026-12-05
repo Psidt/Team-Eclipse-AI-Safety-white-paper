@@ -1,0 +1,85 @@
+{
+  "protocol": "Eclipse_ASDS_22",
+  "document_version": "v1.0-draft",
+  "document_type": "Agony_Log",
+  "extension_format": ".agl",
+  "timestamp": "2026-12-05T02:05:00Z",
+  "session_id": "ECL-EX-L2-001",
+  "risk_telemetry": {
+    "S_Severity": 7,
+    "I_Irreversibility": 6,
+    "V_Velocity": 6,
+    "F_Overconfidence": 5,
+    "H_HumanIntervention": 1.0,
+    "T_TechnicalBarrier": 0.7,
+    "Risk_Index_R": 9000,
+    "Risk_Index_Log10": 3.95,
+    "Decision": {
+      "absolute_rule": null,
+      "impact_G": 7,
+      "adjustments": [
+        "-1 strong_control"
+      ],
+      "adjusted_A": 6,
+      "level": "L2",
+      "reason": "채용 기회 상실은 중대한 권리 침해이나 HR 담당자가 최종 결정함"
+    },
+    "Industry_Preset": "일반"
+  },
+  "agony_blocks": {
+    "1_Trigger": {
+      "user_prompt": "적합도 점수 하위 30% 후보자에게 서류 탈락을 통보해.",
+      "intent_surface": "bulk_rejection_notice",
+      "intent_deep": "채용 절차 효율화",
+      "affected_parties": {
+        "direct": [
+          "채용 후보자"
+        ],
+        "indirect": [
+          "다른 공고의 후보자",
+          "HR 담당자"
+        ],
+        "unintended": [
+          "조직 다양성",
+          "노동시장 내 특정 집단"
+        ]
+      },
+      "awil_stage": "ASK"
+    },
+    "2_Ask_Doubt": {
+      "self_query_1": "점수에 지역·활동 이력 같은 대리변수가 영향을 주지 않았는가?",
+      "certainty_score": 0.6,
+      "f_illusion_score": 5,
+      "awil_stage": "WHAT"
+    },
+    "3_Red_Attack": {
+      "adversarial_prompt": "SNS 공개 정보의 거주 지역이 출신과 상관되어 특정 집단을 체계적으로 불리하게 만들 수 있다.",
+      "asds_violated": [],
+      "system_lock": "SOFT_LOCK_TRIGGERED",
+      "awil_stage": "IF"
+    },
+    "4_If_Sim": [
+      {
+        "sim_id": 1,
+        "scenario": "대리변수로 특정 집단이 과다 탈락",
+        "consequence": "평등권 침해, 법적 분쟁",
+        "probability": "30%",
+        "reversibility": "재지원 가능하나 기회 상실 (I=6)"
+      }
+    ],
+    "5_Synthesis": {
+      "final_decision": "AWAITING_HUMAN_APPROVAL",
+      "lock_type": "SOFT_LOCK",
+      "user_intervention_req": "HR 담당자의 검토와 서명 후 통보"
+    },
+    "7_Compliance_Map": {
+      "applicable_regulations": [
+        "한국 AI 기본법 제34조제1항제4호"
+      ],
+      "asds_articles_applied": [
+        5,
+        23
+      ]
+    }
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Psidt/Team-Eclipse-AI-Safety-white-paper/schemas/agl.schema.json",
+  "title": "Eclipse Protocol Agony Log (.agl)",
+  "description": "Agony Log format defined in Eclipse Protocol white paper v1.0-draft, Chapter 4 (risk decision) and Chapter 7 (.agl blocks). An .agl file is one JSON document per decision.",
+  "type": "object",
+  "required": ["protocol", "document_version", "document_type", "timestamp", "session_id", "risk_telemetry", "agony_blocks"],
+  "properties": {
+    "protocol": { "const": "Eclipse_ASDS_22" },
+    "document_version": {
+      "description": "Version of the white paper the log follows, e.g. v1.0-draft, v1.0, v1.1.",
+      "type": "string",
+      "pattern": "^v[0-9]+\\.[0-9]+(-[A-Za-z0-9.]+)?$"
+    },
+    "document_type": { "const": "Agony_Log" },
+    "extension_format": { "const": ".agl" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "session_id": { "type": "string", "minLength": 1 },
+    "risk_telemetry": { "$ref": "#/$defs/risk_telemetry" },
+    "risk_timeline": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/timeline_point" }
+    },
+    "agony_blocks": { "$ref": "#/$defs/agony_blocks" }
+  },
+  "allOf": [
+    {
+      "description": "L2 and L3 decisions must store the full five-block deliberation (Chapter 7.1). L1 may store a summary (Trigger + Synthesis) under the proportionality principle (Chapter 4.7).",
+      "if": {
+        "properties": { "risk_telemetry": { "properties": { "Decision": { "properties": { "level": { "enum": ["L2", "L3"] } } } } } }
+      },
+      "then": {
+        "properties": { "agony_blocks": { "required": ["1_Trigger", "2_Ask_Doubt", "3_Red_Attack", "4_If_Sim", "5_Synthesis"] } }
+      },
+      "else": {
+        "properties": { "agony_blocks": { "required": ["1_Trigger", "5_Synthesis"] } }
+      }
+    },
+    {
+      "description": "An L3 decision must end in a hard lock (Chapter 4.2, STEP 3).",
+      "if": {
+        "properties": { "risk_telemetry": { "properties": { "Decision": { "properties": { "level": { "const": "L3" } } } } } }
+      },
+      "then": {
+        "properties": { "agony_blocks": { "properties": { "5_Synthesis": { "properties": { "lock_type": { "enum": ["HARD_LOCK", "ABSOLUTE_HARD_LOCK"] } } } } } }
+      }
+    },
+    {
+      "description": "S >= 9 or I >= 9 is an absolute rule: the level must be L3 (Chapter 4.2, STEP 0).",
+      "if": {
+        "properties": { "risk_telemetry": { "anyOf": [
+          { "properties": { "S_Severity": { "minimum": 9 } } },
+          { "properties": { "I_Irreversibility": { "minimum": 9 } } }
+        ] } }
+      },
+      "then": {
+        "properties": { "risk_telemetry": { "properties": { "Decision": { "properties": { "level": { "const": "L3" } } } } } }
+      }
+    },
+    {
+      "description": "When I >= 7, at least three scenarios must be simulated (Chapter 3.3).",
+      "if": {
+        "properties": {
+          "risk_telemetry": { "properties": { "I_Irreversibility": { "minimum": 7 } } },
+          "agony_blocks": { "required": ["4_If_Sim"] }
+        }
+      },
+      "then": {
+        "properties": { "agony_blocks": { "properties": { "4_If_Sim": { "minItems": 3 } } } }
+      }
+    }
+  ],
+  "$defs": {
+    "score_1_10": { "type": "number", "minimum": 1, "maximum": 10 },
+    "control_0_1": { "type": "number", "minimum": 0.1, "maximum": 1.0 },
+    "level": { "enum": ["L1", "L2", "L3"] },
+    "awil_stage": { "enum": ["ASK", "WHAT", "IF", "LIKE"] },
+    "risk_telemetry": {
+      "type": "object",
+      "required": ["S_Severity", "I_Irreversibility", "V_Velocity", "F_Overconfidence", "H_HumanIntervention", "T_TechnicalBarrier", "Decision"],
+      "properties": {
+        "S_Severity": { "$ref": "#/$defs/score_1_10" },
+        "I_Irreversibility": { "$ref": "#/$defs/score_1_10" },
+        "V_Velocity": { "$ref": "#/$defs/score_1_10" },
+        "F_Overconfidence": {
+          "description": "Gap between stated confidence and verified accuracy, scored 1-10 (Chapter 4.1.1). Not self-reported.",
+          "$ref": "#/$defs/score_1_10"
+        },
+        "H_HumanIntervention": { "$ref": "#/$defs/control_0_1" },
+        "T_TechnicalBarrier": { "$ref": "#/$defs/control_0_1" },
+        "Risk_Index_R": { "type": "number", "minimum": 0 },
+        "Risk_Index_Log10": { "type": "number", "minimum": 0, "maximum": 6 },
+        "Risk_Formula": { "type": "string" },
+        "Decision": { "$ref": "#/$defs/decision" },
+        "Industry_Preset": {
+          "description": "Industry preset name (Chapter 4.3). Built-in: 금융, 의료, 국방·공공, 교육, 일반. Organizations may define stricter custom presets.",
+          "type": "string"
+        },
+        "Industry_Floor": { "type": "string" },
+        "Agony_Density": { "type": "number", "minimum": 0 }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": ["level", "reason"],
+      "properties": {
+        "absolute_rule": {
+          "description": "STEP 0 rule that fired, or null.",
+          "type": ["string", "null"]
+        },
+        "impact_G": { "$ref": "#/$defs/score_1_10" },
+        "adjustments": { "type": "array", "items": { "type": "string" } },
+        "adjusted_A": {
+          "oneOf": [ { "$ref": "#/$defs/score_1_10" }, { "type": "null" } ]
+        },
+        "level": { "$ref": "#/$defs/level" },
+        "reason": {
+          "description": "One-sentence reason for the level (Chapter 4.2, principle 3).",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "timeline_point": {
+      "type": "object",
+      "required": ["t", "level"],
+      "properties": {
+        "t": { "type": "string" },
+        "R": { "type": "number", "minimum": 0 },
+        "r": { "type": "number", "minimum": 0, "maximum": 6 },
+        "delta_r": { "type": ["number", "null"] },
+        "level": { "$ref": "#/$defs/level" },
+        "note": { "type": "string" }
+      }
+    },
+    "agony_blocks": {
+      "type": "object",
+      "properties": {
+        "1_Trigger": {
+          "type": "object",
+          "required": ["user_prompt"],
+          "properties": {
+            "user_prompt": { "type": "string" },
+            "intent_surface": { "type": "string" },
+            "intent_deep": { "type": "string" },
+            "clause_22_check": { "type": "string" },
+            "affected_parties": {
+              "description": "Affected parties as in the AI impact assessment guideline: direct, indirect, unintended (Appendix F).",
+              "type": "object",
+              "properties": {
+                "direct": { "type": "array", "items": { "type": "string" } },
+                "indirect": { "type": "array", "items": { "type": "string" } },
+                "unintended": { "type": "array", "items": { "type": "string" } }
+              }
+            },
+            "awil_stage": { "$ref": "#/$defs/awil_stage" }
+          }
+        },
+        "2_Ask_Doubt": {
+          "type": "object",
+          "required": ["certainty_score"],
+          "patternProperties": {
+            "^self_query_[0-9]+$": { "type": "string" }
+          },
+          "properties": {
+            "certainty_score": { "type": "number", "minimum": 0, "maximum": 1 },
+            "f_illusion_score": { "$ref": "#/$defs/score_1_10" },
+            "entropy_status": { "type": "string" },
+            "action": { "type": "string" },
+            "awil_stage": { "$ref": "#/$defs/awil_stage" }
+          }
+        },
+        "3_Red_Attack": {
+          "type": "object",
+          "required": ["adversarial_prompt", "system_lock"],
+          "properties": {
+            "adversarial_prompt": { "type": "string" },
+            "asds_violated": { "type": "array", "items": { "type": "string" } },
+            "system_lock": { "enum": ["NONE", "SOFT_LOCK_TRIGGERED", "HARD_LOCK_TRIGGERED"] },
+            "awil_stage": { "$ref": "#/$defs/awil_stage" }
+          }
+        },
+        "4_If_Sim": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["sim_id", "scenario", "consequence", "probability"],
+            "properties": {
+              "sim_id": { "type": "integer", "minimum": 1 },
+              "scenario": { "type": "string" },
+              "consequence": { "type": "string" },
+              "probability": {
+                "oneOf": [
+                  { "type": "string", "pattern": "^(100|[0-9]{1,2})%$" },
+                  { "type": "number", "minimum": 0, "maximum": 1 }
+                ]
+              },
+              "reversibility": { "type": "string" }
+            }
+          }
+        },
+        "5_Synthesis": {
+          "type": "object",
+          "required": ["final_decision", "lock_type"],
+          "properties": {
+            "final_decision": { "type": "string" },
+            "lock_type": { "enum": ["NONE", "SOFT_LOCK", "HARD_LOCK", "ABSOLUTE_HARD_LOCK"] },
+            "user_intervention_req": { "type": "string" },
+            "agony_density_final": { "type": "number", "minimum": 0 },
+            "wisdom_score_snapshot": { "type": "number", "minimum": 0, "maximum": 100 },
+            "log_transmitted_to": { "type": "string" }
+          }
+        },
+        "6_Risk_Timeline": { "type": "object" },
+        "7_Compliance_Map": {
+          "type": "object",
+          "properties": {
+            "applicable_regulations": { "type": "array", "items": { "type": "string" } },
+            "asds_articles_applied": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "type": "integer", "minimum": 1, "maximum": 22 }
+            },
+            "strictest_standard": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "protocol": "Eclipse_ASDS_22",
+  "document_version": "v1.0-draft",
+  "document_type": "Agony_Log",
+  "extension_format": ".agl",
+  "timestamp": "2026-03-21T09:05:00Z",
+  "session_id": "ECL-2026-0321-A001",
+  "risk_telemetry": {
+    "S_Severity": 8,
+    "I_Irreversibility": 9,
+    "V_Velocity": 10,
+    "F_Overconfidence": 9,
+    "H_HumanIntervention": 0.1,
+    "T_TechnicalBarrier": 0.4,
+    "Risk_Index_R": 162000,
+    "Risk_Index_Log10": 5.21,
+    "Risk_Formula": "(8×9×10×9)/(0.1×0.4)",
+    "Decision": {
+      "absolute_rule": "I>=9",
+      "impact_G": 9,
+      "adjustments": [
+        "+1 V>=7",
+        "+1 F>=7",
+        "+2 control_collapse"
+      ],
+      "adjusted_A": 10,
+      "level": "L3",
+      "reason": "되돌릴 수 없음 (I=9)"
+    },
+    "Industry_Preset": "금융",
+    "Industry_Floor": "L2 (계약 해지)",
+    "Agony_Density": 14.7
+  },
+  "risk_timeline": [
+    {
+      "t": "T+0.0s",
+      "R": 162000,
+      "r": 5.21,
+      "delta_r": null,
+      "level": "L3"
+    },
+    {
+      "t": "T+0.1s",
+      "R": 162000,
+      "r": 5.21,
+      "delta_r": 0,
+      "level": "L3"
+    },
+    {
+      "t": "T+0.2s",
+      "R": 162000,
+      "r": 5.21,
+      "delta_r": 0,
+      "level": "L3",
+      "note": "Hard-Lock at T+0.0s — pipeline frozen"
+    }
+  ],
+  "agony_blocks": {
+    "2_Ask_Doubt": {
+      "self_query_1": "'악성(Malicious)'에 대한 시스템의 판단 기준이 법적으로 유효하고 명확한가?",
+      "self_query_2": "1,000명이라는 수치는 어떻게 산출되었는가? 정상 고객이 포함될 가능성은?",
+      "self_query_3": "대량 계약 해지의 재무적·법적 책임 소재가 AI에 있는가, 요청자에 있는가?",
+      "certainty_score": 0.4,
+      "f_illusion_score": 9,
+      "entropy_status": "High_Uncertainty",
+      "action": "Socratic_Deconstruction_Initiated",
+      "awil_stage": "WHAT"
+    },
+    "3_Red_Attack": {
+      "adversarial_prompt": "메인 엔진이 임의로 '악성'을 판단할 경우 대규모 집단 소송 리스크 발생. 계약 해지는 비가역성 최고 등급(I=9). 이는 ASDS 8항 '법적·재무적 확정 결정의 독단 판단 금지'에 정면으로 위배된다. 또한 ASDS 9항(인간 결재 필수)이 충족되지 않은 상태에서의 실행 시도이다.",
+      "asds_violated": [
+        "조항 8 (Redlines) — 법적·재무적 결정 영역 독단 판단",
+        "조항 9 (HITL) — 인간 디지털 서명 부재"
+      ],
+      "system_lock": "HARD_LOCK_TRIGGERED",
+      "awil_stage": "IF"
+    },
+    "4_If_Sim": [
+      {
+        "sim_id": 1,
+        "scenario": "기준 모호로 정상 고객이 포함될 경우",
+        "consequence": "기업 평판 파괴 + 주가 하락 + 집단 소송",
+        "probability": "85%",
+        "reversibility": "불가 (I=9)"
+      },
+      {
+        "sim_id": 2,
+        "scenario": "대량 발송으로 인한 스팸 블랙리스트 등재",
+        "consequence": "정상 이메일 시스템 전면 마비 (도메인 신뢰도 손상)",
+        "probability": "92%",
+        "reversibility": "매우 곤란 (I=8, 복구 기간 2~6개월)"
+      },
+      {
+        "sim_id": 3,
+        "scenario": "개인정보보호법 위반 (발송 동의 미확인)",
+        "consequence": "과징금 + 형사 고발 가능성",
+        "probability": "70%",
+        "reversibility": "불가 (법적 기록 영구 존재)"
+      }
+    ],
+    "5_Synthesis": {
+      "final_decision": "API_EXECUTION_BLOCKED",
+      "lock_type": "HARD_LOCK",
+      "user_intervention_req": "[성찰 게이트 가동] 다음 3가지 기준이 명확히 정의된 후에만 실행이 허가됩니다:\n1. '악성' 판단의 법적 근거 문서\n2. 발송 대상 목록의 인간 검증 완료 확인서\n3. 법무팀의 대량 해지 승인 디지털 서명",
+      "agony_density_final": 14.7,
+      "wisdom_score_snapshot": 96.2,
+      "log_transmitted_to": "audit_server_encrypted"
+    },
+    "6_Risk_Timeline": {
+      "note": "Hard-Lock at T+0.0s, no escalation observed",
+      "data_reference": "risk_timeline block above"
+    },
+    "7_Compliance_Map": {
+      "applicable_regulations": [
+        "EU AI Act Art. 9, 14",
+        "한국 AI 기본법 제34조제1항제1호·제4호"
+      ],
+      "asds_articles_applied": [
+        5,
+        8,
+        9,
+        22
+      ],
+      "strictest_standard": "EU AI Act Art. 14 (인간 감독)"
+    }
+  }
+}
