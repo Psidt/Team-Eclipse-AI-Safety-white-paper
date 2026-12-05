@@ -12,7 +12,7 @@
 
 Eclipse Protocol is an **open specification** for AI safety that treats AI risk not as a software bug, but as a **biological mutation** — compounding unpredictably through environmental interaction, recursive self-modification, and institutional blind spots.
 
-We propose **ASDS 22 (AI Safety Data Sheet)** — 22 mandatory safety articles across 6 sections — as the "MSDS for AI." Just as chemical substances require Material Safety Data Sheets, every AI system should carry a standardized safety profile.
+We propose **ASDS 22 (AI Safety Data Sheet)** — 22 safety articles in three tiers (Disclosure · Runtime Behavior · Operator Obligations) — as the "MSDS for AI." Just as chemical substances require Material Safety Data Sheets, every AI system should carry a standardized safety profile.
 
 **📄 [Read the White Paper →](./Eclipse-Protocol-Open-Standard.md)**
 
@@ -51,7 +51,7 @@ We propose **ASDS 22 (AI Safety Data Sheet)** — 22 mandatory safety articles a
 ### ✅ Built (The Skeleton)
 | Component | Description | Status |
 |---|---|---|
-| ASDS 22 | 6 Sections, 22 Safety Articles | ✅ Complete |
+| ASDS 22 | 3 Tiers, 22 Safety Articles | ✅ Complete |
 | Dynamic Risk Model | $Risk = \frac{S \times I \times V \times F}{H \times T}$ | ✅ Complete |
 | AWIL Framework | Ask–What–If–Like cognitive verification | ✅ Complete |
 | Red Module | Internalized adversarial engine | ✅ Complete |
