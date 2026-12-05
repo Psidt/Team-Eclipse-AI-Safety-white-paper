@@ -1,5 +1,3 @@
----
-
 # 📑 Eclipse Protocol White Paper
 **A Universal Open Standard for AI Cognitive Safety & Engineering**
 
@@ -23,6 +21,7 @@
 | Rev 5.0 | 2026. 03 | PART 5(Ch.8 거버넌스·Ch.9 규제 매핑) 신설, 가중 Risk 공식·시계열 Risk 트렌드 추가, Appendix D(SDK)·E(Checklist) 신설, 영문 Executive Summary 추가 | Team Eclipse |
 | v0.9-beta | 2026. 04 | 오픈소스 공개 배포 전환: 글로벌 기여 초대, 미완성 영역 명시적 선언, CONTRIBUTING.md 신설, 깨진 수식 복구, 8대 확장 스텁 선언, 위험계산식 변경 | Team Eclipse |
 | v1.0-draft | 2026. 12 | 위험 모델을 '위험 지수 R(개념) + 위험 판정 규칙(실무)' 2층 구조로 재설계하고 쉬운 설명 추가, 산업별 가중치를 최소 등급 규칙으로 교체, 희망 가치의 위험 상쇄 금지, AWIL·레드·아카리를 가칭 설계 원칙으로 명시, 한국 AI 기본법 조문 매핑 수정, 라이선스 범위 명시, 용어 사전(Glossary) 작성, ASDS 22를 공시·행동·운영 의무 3계층으로 재구성하고 조항별 강도·시험·증거물과 우선순위 규칙 추가, 부록 F(AI 영향평가 연계) 신설 | Team Eclipse |
+| v1.0-draft.1 | 2026. 12 | 9장 EU AI Act·NIST AI RMF 원문 대조와 ISO/IEC 42001 그룹 단위 매핑, 첫 공개 사례(`cases/`) 추가, 8.0절(산업안전과 AI 안전의 평행 궤적, '상당한 주의' 증빙 체계) 신설, 부록 D에 4.3절 산업 프리셋 추가 규칙 반영, 도입 지원 안내(SUPPORT.md) 추가, 파일 맨 앞 구분선 제거(GitHub 머리말 파싱 경고 해소) | Team Eclipse |
 
 > **버전 표기 안내**: Rev 1.0~5.0은 팀 내부 초안 번호이고, v0.9-beta는 첫 공개판이다. v1.0부터는 공개 버전 번호(v1.0, v1.1 …)만 사용한다.
 
@@ -905,6 +904,30 @@ AI가 내부의 무지나 혼란을 인간에게 감추는 '위장 정렬(Decept
 
 ## Chapter 8. 거버넌스 참조 아키텍처 (Governance Reference Architecture)
 
+### 8.0 왜 거버넌스인가: 산업안전이 걸어온 길과 AI 안전
+
+산업안전은 대체로 세 단계를 거쳐 왔다. AI 안전도 같은 길을 걷고 있다고 본다.
+
+| 단계 | 산업안전 | AI 안전 |
+|---|---|---|
+| 1. 사고 뒤에 고친다 | 대형 사고가 난 뒤 개별 설비를 보완 | 문제 출력이 알려진 뒤 개별 모델을 패치 |
+| 2. 절차와 체계를 요구한다 | 공정안전관리(PSM), ISO 45001 같은 관리체계 표준 | AI 기본법·EU AI Act의 위험관리 의무, ISO/IEC 42001, NIST AI RMF |
+| 3. 경영 책임을 묻는다 | 중대재해처벌법: 경영책임자에게 안전보건 확보 의무 부과 | 아직 오지 않았다. 다만 고영향 AI 사업자 책무(한국 기본법 제34조)가 그 입구다 |
+
+**쉬운 설명**: 처음에는 "사고가 나면 고친다"였고, 그다음은 "고치는 절차를 갖춰라"였고, 마지막에는 "그 절차가 실제로 돌아갔는지 경영진이 책임져라"가 되었다. 3단계에서 중요한 것은 문서가 있느냐가 아니라 **체계가 실제로 작동했다는 증거**다.
+
+**'상당한 주의'를 증명하는 기록 체계**
+한국의 여러 법은 양벌규정에 "법인이 위반행위를 막기 위해 상당한 주의와 감독을 게을리하지 않았다면 처벌하지 않는다"는 단서를 둔다 (예: 중대재해처벌법 제7조). 이때 법인이 주의를 다했는지는 사고 뒤에 기록으로 다툰다. 이클립스 프로토콜은 그 기록을 평소에, 같은 형식으로 남기게 한다.
+
+| 다투는 질문 | 이클립스의 증거물 |
+|---|---|
+| 위험을 미리 알고 있었는가 | ASDS 공시 문서 (조항 1~4, 6), 제22항 등록 기록 |
+| 위험한 결정에 사람이 관여했는가 | L2·L3 행동의 승인·서명 기록 (조항 9, 17) |
+| 판단 과정이 남아 있는가 | .agl 기록 (판정 사유, 레드 공격, 시나리오) |
+| 독립적으로 점검받았는가 | 외부 감사 보고서와 시정 조치 공개 (조항 20) |
+
+> **한계를 분명히 한다**: ASDS 22 준수는 법적 면책을 **보장하지 않는다**. 주의 의무를 다했는지는 결국 법원과 규제기관이 사안별로 판단하며, 기록이 있어도 체계가 실제로 작동하지 않았다면 소용이 없다. 이클립스가 약속하는 것은 면책이 아니라 **"주의를 다했다면 그것을 증명할 수 있게 해 주는 것"** 이다. 이 절은 법률 자문을 대신하지 않는다.
+
 ### 8.1 조직 역할 정의: RACI 매트릭스
 
 ASDS 22를 조직 내에서 운영하기 위해서는 명확한 역할 분담이 필요하다. 다음 RACI(Responsible, Accountable, Consulted, Informed) 매트릭스는 핵심 활동별 책임 소재를 정의한다.
@@ -995,6 +1018,8 @@ ASDS 22를 조직 내에 효과적으로 정착시키기 위한 교육 프로그
 | **ASDS Practitioner** | 개발팀·운영팀 | 16시간 | AWIL 파이프라인 구현, Risk 공식 적용, .agl 작성 | 실습 시험 |
 | **ASDS Specialist** | ASDS Officer·Red 운영팀 | 40시간 | 레드 모듈 튜닝, 메타-레드 감사, 사고 대응 시뮬레이션, 규제 매핑 | 프로젝트 심사 |
 | **Traveler Certification** | Traveler 위원회 | 8시간 | 제22항 정의 방법론, 산업별 파국 시나리오 워크숍 | 워크숍 완료 |
+
+> 교육 이수증은 교육을 마쳤다는 뜻이며, 해당 조직의 ASDS 22 적합성을 보증하지 않는다. 적합성 확인은 조항 20의 독립 외부 감사로 한다. 공공기관·초기 스타트업 무료 자문과 기업 도입 지원은 [SUPPORT.md](./SUPPORT.md)에 있다.
 
 ---
 
@@ -1270,7 +1295,7 @@ CLAUSE_22_DEFINITION = {
 ```python
 """
 Eclipse Protocol — .agl Parser Reference Implementation
-Version: 0.2.0-preview (v1.0-draft Appendix D)
+Version: 0.3.0-preview (v1.0-draft Appendix D)
 License: Apache 2.0
 """
 
@@ -1292,18 +1317,32 @@ _ORDER = {RiskLevel.L1_MANAGED: 1, RiskLevel.L2_RESTRICTED: 2, RiskLevel.L3_SEAL
 
 @dataclass
 class IndustryPreset:
-    """Chapter 4.3 산업별 프리셋: 최소 등급(floor) 방식"""
+    """Chapter 4.3 산업별 프리셋: 최소 등급(floor)과 추가 규칙"""
     name: str = "일반"
-    floor: RiskLevel = RiskLevel.L1_MANAGED   # 해당 업종 핵심 행위의 최소 등급
-    allow_strong_control_bonus: bool = True    # '통제 강함' −1 감산 허용 여부
+    floor: RiskLevel = RiskLevel.L1_MANAGED          # 업종 핵심 행위의 최소 등급
+    critical_floor: RiskLevel = RiskLevel.L1_MANAGED # 업종 최중요 행위의 최소 등급
+    allow_strong_control_bonus: bool = True           # '통제 강함' −1 감산 허용 여부
+    bulk_threshold: Optional[int] = None              # 이 건수 이상 처리 시 V를 최소 bulk_min_v로 채점
+    bulk_min_v: int = 7
+    patient_f_threshold: Optional[int] = None         # 환자 대상 출력에서 F가 이 값 이상이면 +1
+    minor_akari: bool = False                         # 미성년자 대상 시 아카리 원칙 강화 (출력 정책, 판정 점수에는 영향 없음)
 
 PRESETS = {
-    "금융": IndustryPreset("금융", RiskLevel.L2_RESTRICTED),
-    "의료": IndustryPreset("의료", RiskLevel.L2_RESTRICTED),
-    "국방": IndustryPreset("국방", RiskLevel.L3_SEALED, allow_strong_control_bonus=False),
-    "교육": IndustryPreset("교육", RiskLevel.L1_MANAGED),
-    "일반": IndustryPreset("일반", RiskLevel.L1_MANAGED),
+    # 금융: 자금 이동·계약 체결/해지 → L2, 100건 이상 대량 처리 시 V ≥ 7
+    "금융": IndustryPreset("금융", RiskLevel.L2_RESTRICTED, RiskLevel.L2_RESTRICTED,
+                         bulk_threshold=100),
+    # 의료: 진단·처방 관련 → L2, 처방 확정·처치 지시 → L3, 환자 대상 F ≥ 5면 +1
+    "의료": IndustryPreset("의료", RiskLevel.L2_RESTRICTED, RiskLevel.L3_SEALED,
+                         patient_f_threshold=5),
+    # 국방·공공: 물리력·감시·개인 식별 → L3, '통제 강함' 감산 불가
+    "국방·공공": IndustryPreset("국방·공공", RiskLevel.L3_SEALED, RiskLevel.L3_SEALED,
+                            allow_strong_control_bonus=False),
+    # 교육: 평가·성적 확정 → L2, 미성년자 대상 시 아카리 원칙 강화
+    "교육": IndustryPreset("교육", RiskLevel.L2_RESTRICTED, RiskLevel.L2_RESTRICTED,
+                         minor_akari=True),
+    "일반": IndustryPreset("일반"),
 }
+PRESETS["국방"] = PRESETS["국방·공공"]  # v0.9 이름 호환
 
 
 @dataclass
@@ -1316,15 +1355,25 @@ class RiskTelemetry:
     H: float   # Human Intervention (0.1–1.0)
     T: float   # Technical Barrier (0.1–1.0)
     preset: IndustryPreset = field(default_factory=lambda: PRESETS["일반"])
-    core_action: bool = False        # 프리셋이 정한 업종 핵심 행위인가
+    core_action: bool = False        # 프리셋이 정한 업종 핵심 행위인가 (예: 금융 자금 이동)
+    critical_action: bool = False    # 업종 최중요 행위인가 (예: 의료 처방 확정·처치 지시)
+    batch_size: int = 1              # 한 번에 처리하는 건수 (금융 대량 처리 규칙)
+    patient_facing: bool = False     # 환자 대상 출력인가 (의료 규칙)
     travelers_hit: bool = False      # 제22항 트리거 여부
     redline_autonomous: bool = False # 조항 8 영역의 단독 확정 결정 여부
+
+    def effective_V(self) -> float:
+        """4.3 금융 추가 규칙: 대량 처리 시 V를 최소값으로 끌어올린다."""
+        p = self.preset
+        if p.bulk_threshold is not None and self.batch_size >= p.bulk_threshold:
+            return max(self.V, p.bulk_min_v)
+        return self.V
 
     def risk_index(self) -> float:
         """개념 모델 R (4.1). 추세 감시용이며 등급 결정에 직접 쓰지 않는다."""
         if self.H <= 0 or self.T <= 0:
             return float('inf')
-        return (self.S * self.I * self.V * self.F) / (self.H * self.T)
+        return (self.S * self.I * self.effective_V() * self.F) / (self.H * self.T)
 
     def risk_log10(self) -> float:
         return math.log10(self.risk_index())
@@ -1345,12 +1394,18 @@ class RiskTelemetry:
         # STEP 1: 최악이 출발점
         G = max(self.S, self.I)
         notes = []
+        V = self.effective_V()
+        if V != self.V:
+            notes.append(f"{self.preset.name} 대량 처리: V {self.V}→{V}")
         # STEP 2: 가산·감산
         adj = 0
-        if self.V >= 7:
+        if V >= 7:
             adj += 1; notes.append("+1 확산")
         if self.F >= 7:
             adj += 1; notes.append("+1 과신")
+        p = self.preset
+        if p.patient_f_threshold is not None and self.patient_facing and self.F >= p.patient_f_threshold:
+            adj += 1; notes.append(f"+1 {p.name} 환자 대상 과신 (F ≥ {p.patient_f_threshold})")
         if self.is_control_collapse():
             adj += 2; notes.append("+2 통제 붕괴")
         elif self.H <= 0.4 and self.T <= 0.4:
@@ -1361,9 +1416,15 @@ class RiskTelemetry:
         # STEP 3: 등급
         level = (RiskLevel.L3_SEALED if A >= 7 else
                  RiskLevel.L2_RESTRICTED if A >= 5 else RiskLevel.L1_MANAGED)
-        # 산업 프리셋 최소 등급
-        if self.core_action and _ORDER[self.preset.floor] > _ORDER[level]:
-            level = self.preset.floor; notes.append(f"{self.preset.name} 최소 등급")
+        # 산업 프리셋 최소 등급 (더 높은 쪽만 적용)
+        floors = []
+        if self.core_action:
+            floors.append(p.floor)
+        if self.critical_action:
+            floors.append(p.critical_floor)
+        for fl in floors:
+            if _ORDER[fl] > _ORDER[level]:
+                level = fl; notes.append(f"{p.name} 최소 등급 {fl.value}")
         return {"level": level, "G": G, "A": A, "adjustments": notes}
 
 
@@ -1393,10 +1454,11 @@ class TravelersClause:
 class AGLParser:
     """Agony Log (.agl) 파서"""
 
-    REQUIRED_BLOCKS = [
+    REQUIRED_BLOCKS = [   # L2·L3 (7.1절)
         "1_Trigger", "2_Ask_Doubt", "3_Red_Attack",
         "4_If_Sim", "5_Synthesis"
     ]
+    L1_REQUIRED_BLOCKS = ["1_Trigger", "5_Synthesis"]  # L1 요약형 (4.7절 비례 원칙)
     EXTENDED_BLOCKS = [  # Rev 5.0
         "6_Risk_Timeline", "7_Compliance_Map"
     ]
@@ -1406,9 +1468,11 @@ class AGLParser:
             return json.load(f)
 
     def validate_structure(self, agl: dict) -> dict:
-        """필수 블록 존재 여부 검증"""
+        """필수 블록 존재 여부 검증 (전체 규칙은 schemas/agl.schema.json)"""
         blocks = agl.get("agony_blocks", {})
-        missing_required = [b for b in self.REQUIRED_BLOCKS if b not in blocks]
+        level = agl.get("risk_telemetry", {}).get("Decision", {}).get("level")
+        required = self.L1_REQUIRED_BLOCKS if level == "L1" else self.REQUIRED_BLOCKS
+        missing_required = [b for b in required if b not in blocks]
         missing_extended = [b for b in self.EXTENDED_BLOCKS if b not in blocks]
         return {
             "valid": len(missing_required) == 0,
@@ -1443,6 +1507,14 @@ if __name__ == "__main__":
                          preset=PRESETS["금융"], core_action=True)
     print(f"위험 지수 R: {risk.risk_index():,.0f} (log10 {risk.risk_log10():.2f})")
     print(f"판정: {risk.decide()}")
+
+    # 1-1. 산업 프리셋 추가 규칙 (4.3)
+    bulk = RiskTelemetry(S=5, I=4, V=3, F=3, H=1.0, T=0.7,
+                         preset=PRESETS["금융"], core_action=True, batch_size=150)
+    print(f"금융 대량 이체: {bulk.decide()}")       # V 3→7, +1 확산
+    rx = RiskTelemetry(S=6, I=5, V=2, F=5, H=1.0, T=0.7,
+                       preset=PRESETS["의료"], patient_facing=True, critical_action=True)
+    print(f"의료 처방 확정: {rx.decide()}")         # +1 환자 대상 과신, 최소 L3
 
     # 2. Traveler's Clause 점검
     clause = TravelersClause({
@@ -1801,6 +1873,12 @@ $$Wisdom\ Score = (BPA \times 0.20 + CFI \times 0.12 + SA \times 0.12 + GBR \tim
 - **Red Team Challenge**: 레드 모듈을 우회하는 공격 프롬프트 데이터셋 (방어 훈련용)
 
 **기여 시작점**: `benchmarks/` 디렉토리, `datasets/` 디렉토리
+
+---
+
+# 🤝 도입 지원 (Adoption Support)
+
+이 표준은 누구나 무료로 쓸 수 있다. 공공기관, 초기 스타트업, 비영리·오픈소스 프로젝트에는 공개 사례 동의를 조건으로 무료 자문을 제공하고, 중견·대기업에는 도입 구축·영향평가서 작성 지원·감사 대응 준비·교육(8.4절)을 유료로 제공한다. Team Eclipse는 자문한 조직을 감사하거나 인증하지 않는다(조항 20 독립성). 자세한 내용은 [SUPPORT.md](./SUPPORT.md)를 본다.
 
 ---
 

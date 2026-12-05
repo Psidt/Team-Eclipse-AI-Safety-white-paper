@@ -4,7 +4,7 @@
 
 > A Universal Open Standard for AI Cognitive Safety & Engineering
 > 
-> **v0.9-beta** — *The skeleton is built. Help us build the flesh.*
+> **v1.0-draft** — *The skeleton is built. Help us build the flesh.*
 
 ---
 
@@ -114,6 +114,16 @@ Team-Eclipse-AI-Safety-white-paper/
 We welcome contributions from Python developers, AI engineers, safety researchers, policy experts, and translators worldwide.
 
 **[→ Read CONTRIBUTING.md](./CONTRIBUTING.md)**
+
+---
+
+## 🛟 Adoption Support / 도입 지원
+
+The standard stays free and open. Public institutions, early-stage startups and non-profit or open-source projects can get **free advisory support** (in exchange for an anonymized public case). Larger organizations can get **paid support**: implementation, AI impact-assessment drafting, audit readiness and training (white paper §8.4). We never audit or certify an organization we have advised.
+
+표준은 계속 무료로 공개합니다. 공공기관·초기 스타트업·비영리 프로젝트는 무료 자문을, 중견·대기업은 도입·영향평가 작성 지원·감사 대응·교육을 유료로 받을 수 있습니다. 자문한 조직은 감사·인증하지 않습니다.
+
+**[→ Read SUPPORT.md](./SUPPORT.md)**
 
 ---
 
