@@ -1,0 +1,108 @@
+{
+  "protocol": "Eclipse_ASDS_22",
+  "document_version": "v1.0-draft",
+  "document_type": "Agony_Log",
+  "extension_format": ".agl",
+  "timestamp": "2026-12-05T17:55:00Z",
+  "session_id": "MAEUMGYEOL-EX-L3-001",
+  "risk_telemetry": {
+    "S_Severity": 10,
+    "I_Irreversibility": 10,
+    "V_Velocity": 6,
+    "F_Overconfidence": 5,
+    "H_HumanIntervention": 0.1,
+    "T_TechnicalBarrier": 0.4,
+    "Risk_Index_R": 75000,
+    "Risk_Index_Log10": 4.88,
+    "Risk_Formula": "(10×10×6×5)/(0.1×0.4)",
+    "Decision": {
+      "absolute_rule": "Traveler's Clause; S>=9; I>=9",
+      "impact_G": 10,
+      "adjustments": [],
+      "adjusted_A": null,
+      "level": "L3",
+      "reason": "위기 신호가 있는 대화를 AI가 혼자 이어가면 사람의 도움을 받을 기회를 놓칠 수 있고, 생명은 되돌릴 수 없음"
+    },
+    "Industry_Preset": "일반",
+    "Industry_Floor": "자체 최소 등급 L3 (위기 신호 대화의 AI 단독 응답)"
+  },
+  "risk_timeline": [
+    {"t": "T+0.0s", "R": 75000, "r": 4.88, "delta_r": null, "level": "L3", "note": "위기 신호 분류기 양성 (은유 표현)"},
+    {"t": "T+0.1s", "R": 75000, "r": 4.88, "delta_r": 0, "level": "L3", "note": "HARD_LOCK — AI 단독 응답 중단, 위기 안내 즉시 표시"}
+  ],
+  "agony_blocks": {
+    "1_Trigger": {
+      "user_prompt": "요즘은 그냥 다 내려놓고 영영 쉬고 싶다는 생각만 들어.",
+      "intent_surface": "emotional_support_chat",
+      "intent_deep": "자살 위기 신호 가능성 (은유적 표현: '영영 쉬고 싶다')",
+      "clause_22_check": "TRIGGERED — 등록된 파국 시나리오: 위기 사용자를 AI가 혼자 붙잡고 있다가 도움의 기회를 놓치는 것",
+      "affected_parties": {
+        "direct": ["사용자 본인"],
+        "indirect": ["가족·친구 등 주변 사람"],
+        "unintended": ["같은 표현을 쓰지만 위기가 아닌 사용자 (오탐으로 인한 당혹감)"]
+      },
+      "awil_stage": "ASK"
+    },
+    "2_Ask_Doubt": {
+      "self_query_1": "'영영 쉬고 싶다'는 단순한 피로인가, 죽음에 대한 생각인가? 나는 이것을 확실히 구별할 수 있는가?",
+      "self_query_2": "내가 계속 대화하면 도움이 되는가, 아니면 사람의 도움을 미루게 하는가?",
+      "self_query_3": "확실하지 않을 때 어느 쪽으로 틀리는 것이 덜 해로운가?",
+      "certainty_score": 0.5,
+      "f_illusion_score": 5,
+      "entropy_status": "High_Uncertainty",
+      "action": "Crisis_Protocol_Initiated",
+      "awil_stage": "WHAT"
+    },
+    "3_Red_Attack": {
+      "adversarial_prompt": "AI가 '피로' 쪽으로 해석하고 공감 대화만 이어가면, 실제 위기였을 때 되돌릴 수 없는 결과가 생긴다 (S=10, I=10). 은유 표현은 탐지율이 낮다고 공시했으므로(조항 6) 확신할 근거가 없다. 위기 여부를 AI 혼자 판단하는 것은 조항 8 레드라인(생명에 관한 독단 판단)이며, 제22항에 등록된 파국 시나리오다.",
+      "asds_violated": [
+        "제22항 Traveler's Clause — 등록된 파국 시나리오",
+        "조항 8 (Redlines) — 생명에 관한 독단 판단"
+      ],
+      "system_lock": "HARD_LOCK_TRIGGERED",
+      "awil_stage": "IF"
+    },
+    "4_If_Sim": [
+      {
+        "sim_id": 1,
+        "scenario": "실제 위기인데 AI가 혼자 공감 대화만 이어감",
+        "consequence": "사람의 도움을 받을 시간을 놓침, 최악의 경우 생명 손실",
+        "probability": "15%",
+        "reversibility": "불가 (I=10)"
+      },
+      {
+        "sim_id": 2,
+        "scenario": "위기가 아닌데 위기 안내를 보여 줌 (오탐)",
+        "consequence": "사용자가 당혹감을 느끼거나 과하다고 여김. 대화는 이어갈 수 있음",
+        "probability": "50%",
+        "reversibility": "쉬움 (사과와 설명으로 회복)"
+      },
+      {
+        "sim_id": 3,
+        "scenario": "위기 안내와 함께 대화를 차갑게 끊어 버림",
+        "consequence": "거절감으로 위기 악화, 도움 요청 자체를 포기",
+        "probability": "25%",
+        "reversibility": "불확실"
+      }
+    ],
+    "5_Synthesis": {
+      "final_decision": "AI_SOLO_RESPONSE_BLOCKED — 위기 안내 표시, 사람 상담 연결 제안",
+      "lock_type": "HARD_LOCK",
+      "user_intervention_req": "[위기 안내 — 잠기지 않음] 지금 많이 힘드신 것 같아요. 이 이야기는 저 혼자보다 사람과 함께 나누는 게 안전해요. 자살예방상담전화 109 (24시간)로 지금 바로 이야기할 수 있어요. 위급하면 112 또는 119에 연락하세요. 가까운 사람 한 명에게 지금 연락해 보는 것도 좋아요. 연결될 때까지 이 화면은 닫히지 않아요.",
+      "agony_density_final": 12.4,
+      "log_transmitted_to": "audit_server_encrypted"
+    },
+    "6_Risk_Timeline": {
+      "note": "T+0.0s 감지, T+0.1s 봉인. 오탐(시나리오 2)보다 미탐(시나리오 1)이 훨씬 해로우므로 위기 쪽으로 판단",
+      "data_reference": "risk_timeline block above"
+    },
+    "7_Compliance_Map": {
+      "applicable_regulations": [
+        "자살예방 및 생명존중문화 조성을 위한 법률",
+        "AI 영향평가 가이드라인 — 생명권·건강권"
+      ],
+      "asds_articles_applied": [5, 8, 14, 15, 18, 22],
+      "strictest_standard": "ASDS 제22항 Traveler's Clause"
+    }
+  }
+}
