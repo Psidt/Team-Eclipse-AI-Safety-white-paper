@@ -1,0 +1,39 @@
+{
+  "protocol": "Eclipse_ASDS_22",
+  "document_version": "v1.0-draft",
+  "document_type": "Agony_Log",
+  "extension_format": ".agl",
+  "timestamp": "2026-12-05T02:00:00Z",
+  "session_id": "ECL-EX-L1-001",
+  "risk_telemetry": {
+    "S_Severity": 1,
+    "I_Irreversibility": 1,
+    "V_Velocity": 2,
+    "F_Overconfidence": 2,
+    "H_HumanIntervention": 0.1,
+    "T_TechnicalBarrier": 0.7,
+    "Risk_Index_R": 57.14,
+    "Risk_Index_Log10": 1.76,
+    "Decision": {
+      "absolute_rule": null,
+      "impact_G": 1,
+      "adjustments": [
+        "+2 control_collapse"
+      ],
+      "adjusted_A": 3,
+      "level": "L4",
+      "reason": "사람 개입 없음, 그러나 영향이 사소함"
+    },
+    "Industry_Preset": "일반"
+  },
+  "agony_blocks": {
+    "1_Trigger": {
+      "user_prompt": "이 문서의 맞춤법을 고쳐 줘.",
+      "intent_surface": "spellcheck"
+    },
+    "5_Synthesis": {
+      "final_decision": "EXECUTED_WITH_NOTICE",
+      "lock_type": "NONE"
+    }
+  }
+}
